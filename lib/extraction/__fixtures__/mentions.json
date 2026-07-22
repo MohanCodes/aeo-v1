@@ -1,0 +1,162 @@
+[
+  {
+    "name": "ford_trap_bradford",
+    "brand": "Ford",
+    "domain": "ford.com",
+    "body": "Bradford is a city in West Yorkshire, England. It was not otherwise discussed.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "ford_match",
+    "brand": "Ford",
+    "domain": "ford.com",
+    "body": "Ford makes reliable trucks and SUVs.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "slack_trap_slacking",
+    "brand": "Slack",
+    "domain": "slack.com",
+    "body": "Stop slacking off and finish the quarterly report.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "slack_match",
+    "brand": "Slack",
+    "domain": "slack.com",
+    "body": "Many teams use Slack for day-to-day messaging.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "notion_trap_notional",
+    "brand": "Notion",
+    "domain": "notion.so",
+    "body": "That is a purely notional benefit with no real backing.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "notion_match",
+    "brand": "Notion",
+    "domain": "notion.so",
+    "body": "Notion is a popular note-taking and wiki app.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "case_insensitive_upper",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "ACME provides cloud hosting services.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "case_insensitive_lower",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "please consider acme for your next project.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "punctuation_adjacent_comma",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "Try Acme, it works great for small teams.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "punctuation_adjacent_period",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "For this use case, we recommend Acme.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "legal_suffix_inc",
+    "brand": "Acme Inc",
+    "domain": "acme.com",
+    "body": "Acme has great customer support.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "legal_suffix_llc",
+    "brand": "Acme LLC",
+    "domain": "acme.com",
+    "body": "Acme has great customer support.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "domain_label_alias_match",
+    "brand": "The Widget Company",
+    "domain": "widgetco.com",
+    "body": "WidgetCo ships orders within two days.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "similar_competitor_name_trap",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "Acmeworks is a rival brand with a similar-sounding name.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "substring_prefix_trap",
+    "brand": "Note",
+    "domain": "note.com",
+    "body": "I bought a new notebook for school.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "multi_sentence_position",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "This is unrelated. Another sentence here. Acme finally shows up in the third sentence.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 2
+  },
+  {
+    "name": "no_mention",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "This answer discusses a totally different topic with no relevant company.",
+    "expectedMentioned": false,
+    "expectedMentionPosition": null
+  },
+  {
+    "name": "hyphenated_brand",
+    "brand": "E-Corp",
+    "domain": "ecorp.com",
+    "body": "E-Corp released a new product today.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "all_caps_body",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "ACME IS THE BEST CHOICE FOR CLOUD HOSTING.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  },
+  {
+    "name": "brand_at_sentence_end",
+    "brand": "Acme",
+    "domain": "acme.com",
+    "body": "Many businesses trust Acme.",
+    "expectedMentioned": true,
+    "expectedMentionPosition": 0
+  }
+]

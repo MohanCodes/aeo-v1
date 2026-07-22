@@ -1,0 +1,72 @@
+[
+  {
+    "name": "cited_urls_exact_match",
+    "domain": "acme.com",
+    "citedUrls": ["https://acme.com/pricing"],
+    "body": "No inline links here.",
+    "expectedCited": true
+  },
+  {
+    "name": "cited_urls_www_stripped",
+    "domain": "acme.com",
+    "citedUrls": ["https://www.acme.com"],
+    "body": "No inline links here.",
+    "expectedCited": true
+  },
+  {
+    "name": "cited_urls_subdomain_match",
+    "domain": "acme.com",
+    "citedUrls": ["https://blog.acme.com/post-1"],
+    "body": "No inline links here.",
+    "expectedCited": true
+  },
+  {
+    "name": "markdown_inline_link",
+    "domain": "acme.com",
+    "citedUrls": [],
+    "body": "See [Acme's pricing page](https://acme.com/about) for details.",
+    "expectedCited": true
+  },
+  {
+    "name": "bare_url_in_body",
+    "domain": "acme.com",
+    "citedUrls": [],
+    "body": "Visit https://acme.com/docs for more information.",
+    "expectedCited": true
+  },
+  {
+    "name": "non_matching_domain",
+    "domain": "acme.com",
+    "citedUrls": ["https://competitor.com/pricing"],
+    "body": "No relevant links here.",
+    "expectedCited": false
+  },
+  {
+    "name": "domain_mentioned_as_plain_text_not_url",
+    "domain": "acme.com",
+    "citedUrls": [],
+    "body": "Our domain is acme.com but this text is not a link.",
+    "expectedCited": false
+  },
+  {
+    "name": "no_citation_at_all",
+    "domain": "acme.com",
+    "citedUrls": [],
+    "body": "This answer names no sources whatsoever.",
+    "expectedCited": false
+  },
+  {
+    "name": "markdown_link_trailing_punctuation",
+    "domain": "acme.com",
+    "citedUrls": [],
+    "body": "Read more at [Acme](https://acme.com/blog/post-1).",
+    "expectedCited": true
+  },
+  {
+    "name": "similar_domain_trap",
+    "domain": "acme.com",
+    "citedUrls": ["https://notacme.com/page"],
+    "body": "No inline links here.",
+    "expectedCited": false
+  }
+]

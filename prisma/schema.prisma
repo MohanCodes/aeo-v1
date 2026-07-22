@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Snapshot {
+  id             String   @id @default(cuid())
+  brand          String
+  domain         String
+  query          String
+  createdAt      DateTime @default(now())
+  visibilityRate Float
+  citationRate   Float
+  failed         Boolean  @default(false)
+
+  engineResults EngineResultRow[]
+  observations  Observation[]
+  emailCaptures EmailCapture[]
+}
+
+model EngineResultRow {
+  id               String  @id @default(cuid())
+  snapshotId       String
+  snapshot         Snapshot @relation(fields: [snapshotId], references: [id])
+  engine           String
+  displayName      String
+  samplesCollected Int
+  samplesRequested Int
+  mentionCount     Int
+  citationCount    Int
+  /// Array<{ name: string; count: number }>
+  competitors      Json
+  sentiment        String?
+  summary          String?
+  /// string[]
+  claims           Json?
+  failed           Boolean @default(false)
+
+  @@index([snapshotId])
+}
+
+/// One row per (engine, sampleIndex) collection attempt within a run.
+model Observation {
+  id           String    @id @default(cuid())
+  snapshotId   String
+  snapshot     Snapshot  @relation(fields: [snapshotId], references: [id])
+  engine       String
+  sampleIndex  Int
+  collectedAt  DateTime?
+  /// Blob storage key for the verbatim raw answer; null if collection failed.
+  rawBlobKey   String?
+  failed       Boolean   @default(false)
+  failureNote  String?
+
+  extraction Extraction?
+
+  @@index([snapshotId])
+}
+
+/// Result of extract() over one Observation's raw answer. Re-runnable offline.
+model Extraction {
+  id               String      @id @default(cuid())
+  observationId    String      @unique
+  observation      Observation @relation(fields: [observationId], references: [id])
+  extractorVersion Int
+  mentioned        Boolean
+  mentionPosition  Int?
+  cited            Boolean
+  /// string[]
+  competitors      Json
+  sentiment        String?
+  summary          String?
+  /// string[]
+  claims           Json?
+}
+
+/// Phase 1 "monitor this weekly" CTA — stores email, sends nothing yet.
+/// TODO(phase2): wire up actual weekly monitoring emails.
+model EmailCapture {
+  id         String    @id @default(cuid())
+  email      String
+  snapshotId String?
+  snapshot   Snapshot? @relation(fields: [snapshotId], references: [id])
+  createdAt  DateTime  @default(now())
+}
