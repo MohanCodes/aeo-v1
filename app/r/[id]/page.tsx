@@ -9,9 +9,10 @@ interface CompetitorCount {
   count: number;
 }
 
-export default async function ResultPage({ params }: { params: { id: string } }) {
+export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const snapshot = await prisma.snapshot.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: { engineResults: true },
   });
 
